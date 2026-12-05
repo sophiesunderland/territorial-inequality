@@ -12,40 +12,25 @@ help:
 	@echo "Available commands:"
 	@echo ""
 	@echo "  make init       Create/update environment"
-	@echo "  make lint       Check code with Ruff"
-	@echo "  make format     Format code with Ruff"
 	@echo "  make test       Run tests"
 	@echo "  make type       Run MyPy"
-	@echo "  make docs       Build documentation"
-	@echo "  make check      Run lint and tests"
 	@echo "  make clean      Remove generated files"
 	@echo ""
 
 #   conda env create --prefix=./.envs -f environment.yml || \
 #	conda env update --prefix=./.envs -f environment.yml --prune
 init:
-	conda env create -f environment.yml || \
-	conda env update -n territorial-inequality -f environment.yml --prune
+#	conda env create -f environment.yml || \
+#	conda env update -n territorial-inequality -f environment.yml --prune
 
-lint:
-	ruff check .
-
-format:
-	ruff format .
+    conda env create --prefix=./.envs -f environment.yml || \
+    conda env update --prefix=./.envs -f environment.yml --prune
 
 test:
 	pytest -v
 
 type:
 	mypy $(PACKAGE)
-
-docs:
-	rm -rf docs
-	pdoc -o docs $(PACKAGE)
-
-check: lint test
-
-check-full: lint type test
 
 clean:
 	rm -rf docs
